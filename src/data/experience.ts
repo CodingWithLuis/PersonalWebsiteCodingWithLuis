@@ -24,6 +24,7 @@ export const experiences: Record<Locale, Experience[]> = {
         'Diseñé y desarrollé sistemas para negocios, acompañando al cliente desde la idea hasta la publicación y el mantenimiento. Además de optimizar y actualizar sistemas antiguos a versiones modernas',
       achievements: ['Entregué más de 10 proyectos para clientes de Latinoamérica'],
       tags: ['Laravel', 'Livewire', 'JavaScript'],
+      current: true,
     },
     {
       role: 'Docente Universitario',
@@ -36,7 +37,6 @@ export const experiences: Record<Locale, Experience[]> = {
         'Junto con los estudiantes desarrollamos más de 15 proyectos diferentes para que cada uno de ellos tuviera nociones reales del proceso de análisis y creación de sistemas',
       ],
       tags: ['JavaScript', 'Programación Web', 'Laravel', 'C#'],
-      current: true,
     },
     {
       role: 'Creador de Contenido Técnico en YouTube',
@@ -74,6 +74,7 @@ export const experiences: Record<Locale, Experience[]> = {
         'I designed and developed systems for businesses, guiding clients from the idea through launch and maintenance. I also optimized and upgraded legacy systems to modern versions',
       achievements: ['Delivered more than 10 projects for clients across Latin America'],
       tags: ['Laravel', 'Livewire', 'JavaScript'],
+      current: true,
     },
     {
       role: 'University Lecturer',
@@ -86,7 +87,6 @@ export const experiences: Record<Locale, Experience[]> = {
         'Together with the students we built more than 15 different projects so each of them gained real insight into the process of analyzing and building systems',
       ],
       tags: ['JavaScript', 'Web Programming', 'Laravel', 'C#'],
-      current: true,
     },
     {
       role: 'Technical Content Creator on YouTube',
