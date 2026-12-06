@@ -3,6 +3,7 @@ export type SkillCategory = 'frontend' | 'backend' | 'tools' | 'soft' | 'databas
 export type SkillIcon =
   | 'laravel'
   | 'php'
+  | 'symfony'
   | 'livewire'
   | 'csharp'
   | 'neovim'

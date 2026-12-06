@@ -12,6 +12,7 @@ import {
 import {
   siGithub,
   siLaravel,
+  siSymfony,
   siLivewire,
   siSharp,
   siPhp,
@@ -35,6 +36,7 @@ type LucideIcon = typeof Accessibility
 const brandIcons: Partial<Record<SkillIcon, string>> = {
   laravel: siLaravel.path,
   php: siPhp.path,
+  symfony: siSymfony.path,
   livewire: siLivewire.path,
   csharp: siSharp.path,
   neovim: siNeovim.path,
@@ -62,15 +64,8 @@ const lucide = computed(() => lucideIcons[props.icon])
 </script>
 
 <template>
-  <svg
-    v-if="brand"
-    :width="size"
-    :height="size"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-    focusable="false"
-  >
+  <svg v-if="brand" :width="size" :height="size" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+    focusable="false">
     <path :d="brand" />
   </svg>
   <component v-else :is="lucide ?? Sparkles" :size="size" aria-hidden="true" class="shrink-0" />

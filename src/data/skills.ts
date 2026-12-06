@@ -3,6 +3,7 @@ import type { Skill } from '@/types/skill'
 
 const sharedSkills: Skill[] = [
   { name: 'Laravel', category: 'backend', icon: 'laravel' },
+  { name: 'Symfony', category: 'backend', icon: 'symfony' },
   { name: 'PHP', category: 'backend', icon: 'php' },
   { name: 'Livewire', category: 'frontend', icon: 'livewire' },
   { name: 'C#', category: 'backend', icon: 'csharp' },
