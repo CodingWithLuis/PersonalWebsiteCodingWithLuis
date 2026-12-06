@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { Mail, MapPin, ArrowUpRight, Sparkles } from 'lucide-vue-next'
 
 import BaseBadge from '@/components/base/BaseBadge.vue'
@@ -6,17 +7,22 @@ import BaseButton from '@/components/base/BaseButton.vue'
 import BaseCard from '@/components/base/BaseCard.vue'
 import BaseSection from '@/components/base/BaseSection.vue'
 import BaseSocialIcon from '@/components/base/BaseSocialIcon.vue'
-import { profile, socials } from '@/data/site'
+import { useI18n } from '@/composables/useI18n'
+import { getProfile, getSocials } from '@/data/site'
 
 withDefaults(defineProps<{ headingLevel?: 1 | 2 }>(), { headingLevel: 2 })
+
+const { t, locale } = useI18n()
+const profile = computed(() => getProfile(locale.value))
+const socials = computed(() => getSocials(locale.value))
 </script>
 
 <template>
   <BaseSection
     id="contacto"
-    eyebrow="Contacto"
-    title="¿Trabajamos juntos?"
-    description="¿Tienes un proyecto, una colaboración o una idea para el canal? Escríbeme y te respondo lo antes posible."
+    :eyebrow="t.contact.eyebrow"
+    :title="t.contact.title"
+    :description="t.contact.description"
     align="center"
     :heading-level="headingLevel"
   >
@@ -38,7 +44,7 @@ withDefaults(defineProps<{ headingLevel?: 1 | 2 }>(), { headingLevel: 2 })
           </BaseBadge>
 
           <h3 class="mt-5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            La forma más rápida es un correo
+            {{ t.contact.emailHeading }}
           </h3>
 
           <a
@@ -61,19 +67,19 @@ withDefaults(defineProps<{ headingLevel?: 1 | 2 }>(), { headingLevel: 2 })
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
             <BaseButton :href="`mailto:${profile.email}`" variant="primary">
-              Enviar un correo
+              {{ t.contact.emailCta }}
               <ArrowUpRight :size="18" aria-hidden="true" />
             </BaseButton>
             <BaseButton to="#proyectos" variant="ghost">
               <Sparkles :size="18" aria-hidden="true" />
-              Ver mi trabajo
+              {{ t.contact.workCta }}
             </BaseButton>
           </div>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            También estoy en
+            {{ t.contact.findMeHeading }}
           </h3>
           <ul class="mt-4 space-y-2">
             <li v-for="social in socials" :key="social.icon">

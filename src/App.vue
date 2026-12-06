@@ -3,6 +3,9 @@ import { RouterView } from 'vue-router'
 
 import TheFooter from '@/components/layout/TheFooter.vue'
 import TheHeader from '@/components/layout/TheHeader.vue'
+import { useI18n } from '@/composables/useI18n'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -11,7 +14,7 @@ import TheHeader from '@/components/layout/TheHeader.vue'
       href="#contenido"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-primary focus:px-4 focus:font-semibold focus:text-primary-foreground"
     >
-      Saltar al contenido
+      {{ t.app.skipToContent }}
     </a>
 
     <TheHeader />

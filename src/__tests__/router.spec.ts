@@ -6,33 +6,40 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import { routes } from '@/router'
 import App from '../App.vue'
 
-const pages = [
+const sections = [
   {
     path: '/sobre-mi',
+    hash: '#sobre-mi',
     heading: 'Experiencia creando productos y enseñando',
   },
   {
     path: '/docencia',
+    hash: '#docencia',
     heading: 'Enseñar programación en la universidad',
   },
   {
     path: '/habilidades',
+    hash: '#habilidades',
     heading: 'Tecnologías y fortalezas que uso a diario',
   },
   {
     path: '/proyectos',
-    heading: 'Trabajo que resuelve problemas reales',
+    hash: '#proyectos',
+    heading: 'Proyectos en lo que he trabajado',
   },
   {
     path: '/youtube',
-    heading: 'Código con Luis, mi canal en español',
+    hash: '#youtube',
+    heading: 'Code with Luis, mi canal en español',
   },
   {
     path: '/cursos',
-    heading: 'Cursos de YouTube que puedo acompañarte a terminar',
+    hash: '#cursos',
+    heading: 'Cursos de YouTube y Gumroad',
   },
   {
     path: '/contacto',
+    hash: '#contacto',
     heading: '¿Trabajamos juntos?',
   },
 ]
@@ -45,18 +52,23 @@ async function mountAt(path: string) {
   const wrapper = mount(App, { global: { plugins: [router] } })
   await flushPromises()
 
-  return wrapper
+  return { wrapper, router }
 }
 
 describe('rutas del portafolio', () => {
-  it.each(pages)('renderiza $path con un h1 propio', async ({ path, heading }) => {
-    const wrapper = await mountAt(path)
+  it.each(sections)(
+    'redirige $path a la sección $hash del inicio',
+    async ({ path, hash, heading }) => {
+      const { wrapper, router } = await mountAt(path)
 
-    expect(wrapper.find('h1').text()).toContain(heading)
-  })
+      expect(router.currentRoute.value.path).toBe('/')
+      expect(router.currentRoute.value.hash).toBe(hash)
+      expect(wrapper.text()).toContain(heading)
+    },
+  )
 
   it('muestra las habilidades con logos y sin niveles', async () => {
-    const wrapper = await mountAt('/habilidades')
+    const { wrapper } = await mountAt('/')
 
     expect(wrapper.text()).toContain('Vue 3')
     expect(wrapper.text()).toContain('Node.js')
@@ -74,7 +86,7 @@ describe('rutas del portafolio', () => {
   })
 
   it('muestra la página 404 para rutas desconocidas', async () => {
-    const wrapper = await mountAt('/ruta-inexistente')
+    const { wrapper } = await mountAt('/ruta-inexistente')
 
     expect(wrapper.find('h1').text()).toContain('Página no encontrada')
     expect(wrapper.text()).toContain('Volver al inicio')

@@ -62,8 +62,15 @@ const lucide = computed(() => lucideIcons[props.icon])
 </script>
 
 <template>
-  <svg v-if="brand" :width="size" :height="size" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-    focusable="false">
+  <svg
+    v-if="brand"
+    :width="size"
+    :height="size"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
     <path :d="brand" />
   </svg>
   <component v-else :is="lucide ?? Sparkles" :size="size" aria-hidden="true" class="shrink-0" />

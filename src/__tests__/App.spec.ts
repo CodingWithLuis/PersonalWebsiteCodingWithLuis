@@ -1,8 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { beforeEach, describe, it, expect } from 'vitest'
 
 import { flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
+import { useLocale } from '@/composables/useLocale'
 import { routes } from '@/router'
 import App from '../App.vue'
 
@@ -18,6 +19,11 @@ async function mountAt(path: string) {
 }
 
 describe('App', () => {
+  beforeEach(() => {
+    window.localStorage.clear()
+    useLocale().setLocale('es')
+  })
+
   it('renderiza el hero en la página de inicio', async () => {
     const { wrapper } = await mountAt('/')
 
@@ -35,5 +41,28 @@ describe('App', () => {
     expect(wrapper.text()).toContain('Proyectos')
     expect(wrapper.text()).toContain('Cursos')
     expect(wrapper.text()).toContain('Contacto')
+  })
+
+  it('usa el modo oscuro por defecto', async () => {
+    await mountAt('/')
+
+    expect(document.documentElement.dataset.theme).toBe('dark')
+  })
+
+  it('cambia todo el contenido entre español e inglés', async () => {
+    const { wrapper } = await mountAt('/')
+
+    const switchButton = wrapper
+      .findAll('button')
+      .find((button) => button.attributes('aria-label') === 'Cambiar a inglés')
+
+    expect(switchButton).toBeDefined()
+    await switchButton?.trigger('click')
+
+    expect(document.documentElement.lang).toBe('en')
+    expect(wrapper.text()).toContain("Hi, I'm Luis Zelaya")
+    expect(wrapper.text()).toContain('View projects')
+    expect(wrapper.text()).toContain('About me')
+    expect(wrapper.text()).toContain('Contact')
   })
 })

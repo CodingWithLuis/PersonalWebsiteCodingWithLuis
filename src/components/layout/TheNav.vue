@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, useRoute } from 'vue-router'
 
+import { useI18n } from '@/composables/useI18n'
 import type { NavLink } from '@/data/site'
 
 withDefaults(
@@ -14,6 +15,7 @@ withDefaults(
 const emit = defineEmits<{ select: [] }>()
 
 const route = useRoute()
+const { t } = useI18n()
 
 function isActive(to: string) {
   if (to.startsWith('#')) return route.hash === to
@@ -22,7 +24,7 @@ function isActive(to: string) {
 </script>
 
 <template>
-  <nav aria-label="Secciones del portafolio">
+  <nav :aria-label="t.nav.ariaLabel">
     <ul :class="orientation === 'horizontal' ? 'flex items-center gap-1' : 'flex flex-col gap-1'">
       <li v-for="link in links" :key="link.to">
         <RouterLink

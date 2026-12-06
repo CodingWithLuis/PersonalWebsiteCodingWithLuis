@@ -1,11 +1,16 @@
-import { nextTick } from 'vue'
-import { START_LOCATION, createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { nextTick, watch } from 'vue'
+import {
+  START_LOCATION,
+  createRouter,
+  createWebHistory,
+  type RouteLocationNormalizedLoaded,
+  type RouteRecordRaw,
+} from 'vue-router'
 
+import { locale } from '@/composables/useLocale'
 import { profile } from '@/data/site'
+import { messages } from '@/i18n/messages'
 
-const defaultTitle = `${profile.name} · Portafolio y cursos`
-const defaultDescription =
-  'Portafolio de Luis: desarrollador frontend, creador de contenido y cursos de programación en YouTube.'
 const siteUrl = profile.url.replace(/\/$/, '')
 
 const legacySections = [
@@ -23,9 +28,6 @@ export const routes: RouteRecordRaw[] = [
     path: '/',
     name: 'home',
     component: () => import('@/views/HomeView.vue'),
-    meta: {
-      description: defaultDescription,
-    },
   },
   ...legacySections.map<RouteRecordRaw>((section) => ({
     path: `/${section}`,
@@ -35,11 +37,6 @@ export const routes: RouteRecordRaw[] = [
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
-    meta: {
-      title: 'Página no encontrada',
-      description: 'La página que buscas no existe o cambió de lugar.',
-      robots: 'noindex, nofollow',
-    },
   },
 ]
 
@@ -71,13 +68,15 @@ function canonicalUrl(path: string) {
   return path === '/' ? `${siteUrl}/` : `${siteUrl}${path}`
 }
 
-router.afterEach(async (to, from) => {
-  const title = typeof to.meta.title === 'string' ? to.meta.title : undefined
-  const description = typeof to.meta.description === 'string' ? to.meta.description : undefined
-  const robots = typeof to.meta.robots === 'string' ? to.meta.robots : 'index, follow'
+function applyRouteMeta(to: RouteLocationNormalizedLoaded) {
+  const t = messages[locale.value]
+  const isNotFound = to.name === 'not-found'
 
-  const pageTitle = title ? `${title} · ${profile.name}` : defaultTitle
-  const pageDescription = description ?? defaultDescription
+  const pageTitle = isNotFound
+    ? `${t.seo.notFoundTitle} · ${profile.name}`
+    : `${profile.name} · ${t.seo.homeTitle}`
+  const pageDescription = isNotFound ? t.seo.notFoundDescription : t.seo.homeDescription
+  const robots = isNotFound ? 'noindex, nofollow' : 'index, follow'
   const pageUrl = canonicalUrl(to.path)
 
   document.title = pageTitle
@@ -86,9 +85,16 @@ router.afterEach(async (to, from) => {
   setMeta('meta[property="og:title"]', pageTitle)
   setMeta('meta[property="og:description"]', pageDescription)
   setMeta('meta[property="og:url"]', pageUrl)
+  setMeta('meta[property="og:locale"]', locale.value === 'es' ? 'es_MX' : 'en_US')
   setMeta('meta[name="twitter:title"]', pageTitle)
   setMeta('meta[name="twitter:description"]', pageDescription)
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl)
+}
+
+watch(locale, () => applyRouteMeta(router.currentRoute.value))
+
+router.afterEach(async (to, from) => {
+  applyRouteMeta(to)
 
   if (from === START_LOCATION) return
   if (to.path === from.path) return

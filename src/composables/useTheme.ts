@@ -1,12 +1,11 @@
-import { onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'theme'
 
-const theme = ref<Theme>('light')
+const theme = ref<Theme>('dark')
 let initialized = false
-let mediaQuery: MediaQueryList | null = null
 
 function applyTheme(value: Theme) {
   if (typeof document === 'undefined') return
@@ -19,21 +18,12 @@ function persistTheme(value: Theme) {
 }
 
 function resolveInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
 
   const stored = window.localStorage.getItem(STORAGE_KEY)
   if (stored === 'light' || stored === 'dark') return stored
 
-  if (typeof window.matchMedia !== 'function') return 'light'
-
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
-function handleSystemChange(event: MediaQueryListEvent) {
-  if (typeof window === 'undefined') return
-  if (window.localStorage.getItem(STORAGE_KEY)) return
-  theme.value = event.matches ? 'dark' : 'light'
-  applyTheme(theme.value)
+  return 'dark'
 }
 
 export function useTheme() {
@@ -53,16 +43,6 @@ export function useTheme() {
 
     theme.value = resolveInitialTheme()
     applyTheme(theme.value)
-
-    if (typeof window.matchMedia === 'function') {
-      mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
-      mediaQuery.addEventListener('change', handleSystemChange)
-    }
-  })
-
-  onUnmounted(() => {
-    mediaQuery?.removeEventListener('change', handleSystemChange)
-    mediaQuery = null
   })
 
   return { theme, toggleTheme, setTheme }

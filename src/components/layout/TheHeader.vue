@@ -1,16 +1,22 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { Menu, X, Moon, Sun, Youtube } from 'lucide-vue-next'
+import { Menu, X, Moon, Sun, Youtube, Languages } from 'lucide-vue-next'
 
 import BaseButton from '@/components/base/BaseButton.vue'
 import TheNav from '@/components/layout/TheNav.vue'
+import { useI18n } from '@/composables/useI18n'
 import { useTheme } from '@/composables/useTheme'
-import { navigation, profile } from '@/data/site'
+import { getNavigation, getProfile } from '@/data/site'
 import { youtubeChannel } from '@/data/youtube'
 
+const { t, locale, toggleLocale } = useI18n()
 const { theme, toggleTheme } = useTheme()
 const route = useRoute()
+
+const profile = computed(() => getProfile(locale.value))
+const navigation = computed(() => getNavigation(locale.value))
+const channel = computed(() => youtubeChannel[locale.value])
 
 const mobileOpen = ref(false)
 
@@ -58,19 +64,31 @@ onUnmounted(() => document.removeEventListener('keydown', handleKeydown))
 
       <div class="flex items-center gap-2">
         <a
-          :href="youtubeChannel.url"
+          :href="channel.url"
           target="_blank"
           rel="noopener noreferrer"
           class="hidden items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted sm:inline-flex"
         >
           <Youtube :size="18" aria-hidden="true" class="text-danger" />
-          Suscríbete
+          {{ t.nav.subscribe }}
         </a>
 
         <button
           type="button"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-sm font-semibold text-foreground hover:bg-muted"
+          :aria-label="locale === 'es' ? t.nav.switchToEnglish : t.nav.switchToSpanish"
+          @click="toggleLocale"
+        >
+          <Languages :size="18" aria-hidden="true" />
+          <span aria-hidden="true">{{
+            locale === 'es' ? t.nav.languageShortEn : t.nav.languageShortEs
+          }}</span>
+        </button>
+
+        <button
+          type="button"
           class="grid size-11 place-items-center rounded-full border border-border bg-card text-foreground hover:bg-muted"
-          :aria-label="theme === 'dark' ? 'Activar tema claro' : 'Activar tema oscuro'"
+          :aria-label="theme === 'dark' ? t.nav.themeToLight : t.nav.themeToDark"
           @click="toggleTheme"
         >
           <Sun v-if="theme === 'dark'" :size="20" aria-hidden="true" />
@@ -82,7 +100,7 @@ onUnmounted(() => document.removeEventListener('keydown', handleKeydown))
           class="grid size-11 place-items-center rounded-full border border-border bg-card text-foreground hover:bg-muted xl:hidden"
           :aria-expanded="mobileOpen"
           :aria-controls="'menu-movil'"
-          :aria-label="mobileOpen ? 'Cerrar menú' : 'Abrir menú'"
+          :aria-label="mobileOpen ? t.nav.closeMenu : t.nav.openMenu"
           @click="mobileOpen = !mobileOpen"
         >
           <X v-if="mobileOpen" :size="20" aria-hidden="true" />
@@ -98,9 +116,9 @@ onUnmounted(() => document.removeEventListener('keydown', handleKeydown))
     >
       <div class="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6">
         <TheNav :links="navigation" orientation="vertical" @select="closeMenu" />
-        <BaseButton :href="youtubeChannel.url" variant="primary" size="sm" class="mt-4 w-full">
+        <BaseButton :href="channel.url" variant="primary" size="sm" class="mt-4 w-full">
           <Youtube :size="18" aria-hidden="true" />
-          Suscríbete al canal
+          {{ t.nav.subscribeChannel }}
         </BaseButton>
       </div>
     </div>

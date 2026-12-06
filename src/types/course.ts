@@ -1,4 +1,4 @@
-export type CourseLevel = 'Principiante' | 'Intermedio' | 'Avanzado'
+export type CourseLevel = 'beginner' | 'intermediate' | 'advanced'
 
 export interface Course {
   title: string

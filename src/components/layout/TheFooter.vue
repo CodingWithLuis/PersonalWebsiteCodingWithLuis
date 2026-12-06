@@ -1,11 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Youtube } from 'lucide-vue-next'
 
 import BaseSocialIcon from '@/components/base/BaseSocialIcon.vue'
-import { navigation, profile, socials } from '@/data/site'
+import { useI18n } from '@/composables/useI18n'
+import { getNavigation, getProfile, getSocials } from '@/data/site'
 import { youtubeChannel } from '@/data/youtube'
 
+const { t, locale } = useI18n()
+
+const profile = computed(() => getProfile(locale.value))
+const navigation = computed(() => getNavigation(locale.value))
+const socials = computed(() => getSocials(locale.value))
+const channel = computed(() => youtubeChannel[locale.value])
 const year = new Date().getFullYear()
 </script>
 
@@ -29,7 +37,9 @@ const year = new Date().getFullYear()
         </div>
 
         <div>
-          <h2 class="text-sm font-semibold uppercase tracking-wide text-foreground">Secciones</h2>
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-foreground">
+            {{ t.footer.sections }}
+          </h2>
           <ul class="mt-4 space-y-2">
             <li v-for="link in navigation" :key="link.to">
               <RouterLink
@@ -43,7 +53,9 @@ const year = new Date().getFullYear()
         </div>
 
         <div>
-          <h2 class="text-sm font-semibold uppercase tracking-wide text-foreground">Encuéntrame</h2>
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-foreground">
+            {{ t.footer.findMe }}
+          </h2>
           <div class="mt-4 flex flex-wrap gap-2">
             <a
               v-for="social in socials"
@@ -58,13 +70,13 @@ const year = new Date().getFullYear()
             </a>
           </div>
           <a
-            :href="youtubeChannel.url"
+            :href="channel.url"
             target="_blank"
             rel="noopener noreferrer"
             class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
           >
             <Youtube :size="18" aria-hidden="true" />
-            {{ youtubeChannel.handle }}
+            {{ channel.handle }}
           </a>
         </div>
       </div>
@@ -72,8 +84,8 @@ const year = new Date().getFullYear()
       <div
         class="mt-10 flex flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
       >
-        <p>© {{ year }} {{ profile.name }}. Todos los derechos reservados.</p>
-        <p>Hecho con Vue 3, TypeScript y Tailwind CSS.</p>
+        <p>© {{ year }} {{ profile.name }}. {{ t.footer.rights }}</p>
+        <p>{{ t.footer.builtWith }}</p>
       </div>
     </div>
   </footer>

@@ -93,11 +93,16 @@
     <script>
       ;(() => {
         try {
-          const stored = localStorage.getItem('theme')
-          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-          document.documentElement.dataset.theme = stored ?? (prefersDark ? 'dark' : 'light')
+          const storedTheme = localStorage.getItem('theme')
+          document.documentElement.dataset.theme =
+            storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark'
+
+          const storedLocale = localStorage.getItem('locale')
+          if (storedLocale === 'es' || storedLocale === 'en') {
+            document.documentElement.lang = storedLocale
+          }
         } catch {
-          document.documentElement.dataset.theme = 'light'
+          document.documentElement.dataset.theme = 'dark'
         }
       })()
     </script>

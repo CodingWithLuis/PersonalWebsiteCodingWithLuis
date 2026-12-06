@@ -1,6 +1,7 @@
+import type { Locale } from '@/i18n/types'
 import type { Skill } from '@/types/skill'
 
-export const skills: Skill[] = [
+const sharedSkills: Skill[] = [
   { name: 'Laravel', category: 'backend', icon: 'laravel' },
   { name: 'PHP', category: 'backend', icon: 'php' },
   { name: 'Livewire', category: 'frontend', icon: 'livewire' },
@@ -16,8 +17,21 @@ export const skills: Skill[] = [
   { name: 'Vite', category: 'tools', icon: 'vite' },
   { name: 'Git & GitHub', category: 'tools', icon: 'github' },
   { name: 'Neovim', category: 'tools', icon: 'neovim' },
-  { name: 'Comunicación', category: 'soft', icon: 'communication' },
-  { name: 'Enseñanza', category: 'soft', icon: 'teaching' },
-  { name: 'Trabajo en equipo', category: 'soft', icon: 'teamwork' },
-  { name: 'Pensamiento crítico', category: 'soft', icon: 'critical-thinking' },
 ]
+
+export const skills: Record<Locale, Skill[]> = {
+  es: [
+    ...sharedSkills,
+    { name: 'Comunicación', category: 'soft', icon: 'communication' },
+    { name: 'Enseñanza', category: 'soft', icon: 'teaching' },
+    { name: 'Trabajo en equipo', category: 'soft', icon: 'teamwork' },
+    { name: 'Pensamiento crítico', category: 'soft', icon: 'critical-thinking' },
+  ],
+  en: [
+    ...sharedSkills,
+    { name: 'Communication', category: 'soft', icon: 'communication' },
+    { name: 'Teaching', category: 'soft', icon: 'teaching' },
+    { name: 'Teamwork', category: 'soft', icon: 'teamwork' },
+    { name: 'Critical thinking', category: 'soft', icon: 'critical-thinking' },
+  ],
+}
