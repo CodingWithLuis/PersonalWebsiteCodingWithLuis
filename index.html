@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="canonical" href="https://luis.dev/" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portafolio de Luis: desarrollador frontend, creador de contenido y cursos de programación en YouTube."
+    />
+    <meta name="author" content="Luis" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="Luis, desarrollador frontend, portafolio, Vue 3, TypeScript, Tailwind CSS, cursos de programación, YouTube"
+    />
+    <meta name="theme-color" content="#006a80" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#001a21" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luis Zelaya" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content="Luis · Portafolio y cursos" />
+    <meta
+      property="og:description"
+      content="Portafolio de Luis: desarrollador fullstack, creador de contenido y cursos de programación en YouTube."
+    />
+    <meta property="og:url" content="https://luis.dev/" />
+    <meta property="og:image" content="https://luis.dev/og-image.png" />
+    <meta property="og:image:alt" content="Portafolio y cursos de Luis" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Luis · Portafolio y cursos" />
+    <meta
+      name="twitter:description"
+      content="Portafolio de Luis: desarrollador fullstack, creador de contenido y cursos de programación en YouTube."
+    />
+    <meta name="twitter:image" content="https://luis.dev/og-image.png" />
+    <meta name="twitter:image:alt" content="Portafolio y cursos de Luis" />
+    <title>Luis · Portafolio y cursos</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://luis.dev/#person",
+            "name": "Luis",
+            "jobTitle": "Desarrollador Fullstack y Creador de Contenido",
+            "url": "https://luis.dev/",
+            "email": "mailto:hola@luis.dev",
+            "image": "https://luis.dev/og-image.png",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "El Salvador",
+              "addressCountry": "SV"
+            },
+            "sameAs": [
+              "https://github.com/luisz",
+              "https://youtube.com/@codigoconluis",
+              "https://linkedin.com/in/luisz"
+            ],
+            "knowsAbout": [
+              "Vue 3",
+              "TypeScript",
+              "Tailwind CSS",
+              "JavaScript",
+              "Accesibilidad web",
+              "Desarrollo frontend",
+              "Programación orientada a objetos",
+              "Programación estructurada",
+              "Bases de datos",
+              "Docencia universitaria"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://luis.dev/#website",
+            "url": "https://luis.dev/",
+            "name": "Luis · Portafolio y cursos",
+            "description": "Portafolio de Luis: desarrollador frontend, creador de contenido y cursos de programación en YouTube.",
+            "inLanguage": "es",
+            "publisher": {
+              "@id": "https://luis.dev/#person"
+            }
+          }
+        ]
+      }
+    </script>
+    <script>
+      ;(() => {
+        try {
+          const stored = localStorage.getItem('theme')
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.dataset.theme = stored ?? (prefersDark ? 'dark' : 'light')
+        } catch {
+          document.documentElement.dataset.theme = 'light'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
