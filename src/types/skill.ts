@@ -1,11 +1,11 @@
 export type SkillCategory = 'frontend' | 'backend' | 'tools' | 'soft' | 'database'
 
 export type SkillIcon =
-  'laravel'
-'php'
-'livewire'
-'csharp'
-'neovim'
+    'laravel'
+    'php'
+    'livewire'
+    'csharp'
+    'neovim'
   | 'vue'
   | 'typescript'
   | 'tailwind'

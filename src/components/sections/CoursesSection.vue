@@ -45,18 +45,6 @@ const levelTone: Record<CourseLevel, Tone> = {
           {{ course.description }}
         </p>
 
-        <div class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground">
-          <span class="inline-flex items-center gap-1.5">
-            <Clock :size="14" aria-hidden="true" />
-            {{ course.duration }}
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <BookOpen :size="14" aria-hidden="true" />
-            {{ course.lessons }} lecciones
-          </span>
-          <span>{{ course.publishedAt }}</span>
-        </div>
-
         <div class="mt-4 flex flex-wrap gap-2">
           <BaseBadge v-for="tag in course.tags" :key="tag" tone="muted">{{ tag }}</BaseBadge>
         </div>
