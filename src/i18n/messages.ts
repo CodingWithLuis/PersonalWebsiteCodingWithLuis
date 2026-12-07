@@ -142,6 +142,9 @@ const es = {
     cryptoTitle: 'Sistema de gestión de personal y criptomonedas',
     cryptoDescription:
       'Detalles del sistema de gestión de personal y criptomonedas: módulos de empleados, clientes, compras, órdenes de Bitcoin e historial, con capturas del proyecto.',
+    certificatesTitle: 'Sistema para control de certificados',
+    certificatesDescription:
+      'Detalles del sistema para control de certificados de un cliente en Colombia: capacitaciones, certificados, estudiantes e instructores, con capturas del proyecto.',
   },
 }
 
@@ -289,6 +292,9 @@ const en: Messages = {
     cryptoTitle: 'Staff and cryptocurrency management system',
     cryptoDescription:
       'Details of the staff and cryptocurrency management system: employee, client, purchase, Bitcoin order and history modules, with project screenshots.',
+    certificatesTitle: 'Certificate management system',
+    certificatesDescription:
+      'Details of the certificate management system for a client in Colombia: training, certificates, students and instructors, with project screenshots.',
   },
 }
 

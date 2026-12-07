@@ -18,16 +18,17 @@ export const projects: Record<Locale, Project[]> = {
       title: 'Sistema para control de certificados',
       description:
         'Sistema desarrollado con Laravel 11, Livewire 3, Alpine.js, permite controlar capacitaciones de personal, emitir certificados a las personas aprobadas en cada curso, renovación de certificados, controlar instructores, etc',
-      tags: ['Laravel', 'Livewire', 'Proyecto para Cliente'],
+      tags: ['Laravel', 'Livewire', 'Proyecto para Cliente en Colombia'],
       year: 2025,
       demoUrl: '',
       repoUrl: '',
+      moreInfoUrl: '/proyectos/certificados',
     },
     {
       title: 'Sistema para gestión de personal y criptomonedas',
       description:
         'Sistema que permite la gestión de los empleados, además permite llevar el registro de las compras de criptomonedas realizadas por los clientes, bloqueo de usuarios, etc.',
-      tags: ['Laravel', 'Javascript', 'Bootstrap', 'Proyecto para Cliente'],
+      tags: ['Laravel', 'Javascript', 'Bootstrap', 'Proyecto para Cliente en Chile'],
       year: 2021,
       moreInfoUrl: '/proyectos/criptomonedas',
       repoUrl: '',
@@ -65,16 +66,17 @@ export const projects: Record<Locale, Project[]> = {
       title: 'Certificate management system',
       description:
         'System built with Laravel 11, Livewire 3 and Alpine.js. It allows you to manage staff training, issue certificates to people who pass each course, renew certificates, manage instructors and more',
-      tags: ['Laravel', 'Livewire', 'Client project'],
+      tags: ['Laravel', 'Livewire', 'Project for a client in Chile'],
       year: 2025,
       demoUrl: '',
       repoUrl: '',
+      moreInfoUrl: '/proyectos/certificados',
     },
     {
       title: 'Staff and cryptocurrency management system',
       description:
         'System that allows employee management and also keeps a record of cryptocurrency purchases made by clients, user blocking and more.',
-      tags: ['Laravel', 'Javascript', 'Bootstrap', 'Client project'],
+      tags: ['Laravel', 'Javascript', 'Bootstrap', 'Project for a client in Colombia'],
       year: 2021,
       moreInfoUrl: '/proyectos/criptomonedas',
       repoUrl: '',

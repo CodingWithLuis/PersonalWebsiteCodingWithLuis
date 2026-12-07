@@ -39,6 +39,11 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/CryptoProjectView.vue'),
   },
   {
+    path: '/proyectos/certificados',
+    name: 'project-certificates',
+    component: () => import('@/views/CertificatesProjectView.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
@@ -77,17 +82,22 @@ function applyRouteMeta(to: RouteLocationNormalizedLoaded) {
   const t = messages[locale.value]
   const isNotFound = to.name === 'not-found'
   const isCryptoProject = to.name === 'project-crypto'
+  const isCertificatesProject = to.name === 'project-certificates'
 
   const pageTitle = isNotFound
     ? `${t.seo.notFoundTitle} · ${profile.name}`
     : isCryptoProject
       ? `${profile.name} · ${t.seo.cryptoTitle}`
-      : `${profile.name} · ${t.seo.homeTitle}`
+      : isCertificatesProject
+        ? `${profile.name} · ${t.seo.certificatesTitle}`
+        : `${profile.name} · ${t.seo.homeTitle}`
   const pageDescription = isNotFound
     ? t.seo.notFoundDescription
     : isCryptoProject
       ? t.seo.cryptoDescription
-      : t.seo.homeDescription
+      : isCertificatesProject
+        ? t.seo.certificatesDescription
+        : t.seo.homeDescription
   const robots = isNotFound ? 'noindex, nofollow' : 'index, follow'
   const pageUrl = canonicalUrl(to.path)
 
