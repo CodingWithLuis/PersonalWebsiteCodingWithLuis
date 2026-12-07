@@ -11,8 +11,9 @@ export const teachingExperience: Record<Locale, TeachingExperience> = {
     courses: [
       { name: 'Programación Orientada a Objetos', icon: 'oop' },
       { name: 'Programación Estructurada', icon: 'structured' },
-      { name: 'Bases de Datos', icon: 'database' },
-      { name: 'Otras materias de ingeniería', icon: 'other' },
+      { name: 'Diseño de Bases de Datos', icon: 'database' },
+      { name: 'Programación de Bases de Datos', icon: 'database' },
+      { name: 'Programación Paginas Web Activas', icon: 'structured' },
     ],
     highlights: [
       'Diseñé planes de clase y ejercicios progresivos para acompañar el paso de la lógica básica a la orientación a objetos.',
@@ -30,8 +31,9 @@ export const teachingExperience: Record<Locale, TeachingExperience> = {
     courses: [
       { name: 'Object-Oriented Programming', icon: 'oop' },
       { name: 'Structured Programming', icon: 'structured' },
-      { name: 'Databases', icon: 'database' },
-      { name: 'Other engineering subjects', icon: 'other' },
+      { name: 'Database Design', icon: 'database' },
+      { name: 'Database Programming', icon: 'database' },
+      { name: 'Programming Active Web Pages', icon: 'structured' },
     ],
     highlights: [
       'I designed lesson plans and progressive exercises to support the transition from basic logic to object orientation.',

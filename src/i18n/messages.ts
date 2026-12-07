@@ -26,7 +26,7 @@ const es = {
   },
   hero: {
     greeting: 'Hola, soy',
-    headline: 'Construyo web con detalle y propósito.',
+    headline: 'Construyo sistemas web con propósito.',
     projectsCta: 'Ver proyectos',
     coursesCta: 'Explorar cursos',
     follow: 'Sígueme',
@@ -169,7 +169,7 @@ const en: Messages = {
   },
   hero: {
     greeting: "Hi, I'm",
-    headline: 'I build for the web with detail and purpose.',
+    headline: 'I build  web systems with purpose.',
     projectsCta: 'View projects',
     coursesCta: 'Explore courses',
     follow: 'Follow me',
