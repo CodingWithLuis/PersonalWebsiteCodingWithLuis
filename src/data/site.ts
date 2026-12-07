@@ -9,7 +9,7 @@ export interface NavLink {
 const baseProfile = {
   name: 'Luis Zelaya',
   initials: 'LZ',
-  url: 'https://luis.dev',
+  url: 'https://codingwithluis.dev',
   email: 'luis.zelaya.freelance@gmail.com',
   yearsOfExperience: 6,
   projectsDelivered: 10,

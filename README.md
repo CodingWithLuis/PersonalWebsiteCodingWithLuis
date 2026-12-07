@@ -69,5 +69,5 @@ Los colores se definen una sola vez como tokens semánticos en `src/assets/main.
 - `profile.url` en `src/data/site.ts` define el dominio canónico. Cámbialo si el sitio se despliega en otro dominio.
 - Cada ruta actualiza `title`, `description`, `canonical`, Open Graph, Twitter Card y `robots`.
 - `index.html` incluye datos estructurados JSON-LD (`Person` y `WebSite`), metadatos sociales y la descripción principal.
-- `public/robots.txt`, `public/sitemap.xml` y las URLs absolutas de `index.html` apuntan a `https://luis.dev`; actualízalos junto con el dominio real.
+- `public/robots.txt`, `public/sitemap.xml` y las URLs absolutas de `index.html` apuntan a `https://codingwithluis.dev`; actualízalos junto con el dominio real.
 - La página 404 se marca como `noindex, nofollow`.

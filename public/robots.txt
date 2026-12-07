@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://luis.dev/sitemap.xml
+Sitemap: https://codingwithluis.dev/sitemap.xml
