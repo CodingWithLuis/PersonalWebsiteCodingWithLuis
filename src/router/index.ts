@@ -44,6 +44,11 @@ export const routes: RouteRecordRaw[] = [
     component: () => import('@/views/CertificatesProjectView.vue'),
   },
   {
+    path: '/proyectos/directorio-proveedores',
+    name: 'project-health-directory',
+    component: () => import('@/views/HealthDirectoryProjectView.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
@@ -83,6 +88,7 @@ function applyRouteMeta(to: RouteLocationNormalizedLoaded) {
   const isNotFound = to.name === 'not-found'
   const isCryptoProject = to.name === 'project-crypto'
   const isCertificatesProject = to.name === 'project-certificates'
+  const isHealthDirectoryProject = to.name === 'project-health-directory'
 
   const pageTitle = isNotFound
     ? `${t.seo.notFoundTitle} · ${profile.name}`
@@ -90,14 +96,18 @@ function applyRouteMeta(to: RouteLocationNormalizedLoaded) {
       ? `${profile.name} · ${t.seo.cryptoTitle}`
       : isCertificatesProject
         ? `${profile.name} · ${t.seo.certificatesTitle}`
-        : `${profile.name} · ${t.seo.homeTitle}`
+        : isHealthDirectoryProject
+          ? `${profile.name} · ${t.seo.healthDirectoryTitle}`
+          : `${profile.name} · ${t.seo.homeTitle}`
   const pageDescription = isNotFound
     ? t.seo.notFoundDescription
     : isCryptoProject
       ? t.seo.cryptoDescription
       : isCertificatesProject
         ? t.seo.certificatesDescription
-        : t.seo.homeDescription
+        : isHealthDirectoryProject
+          ? t.seo.healthDirectoryDescription
+          : t.seo.homeDescription
   const robots = isNotFound ? 'noindex, nofollow' : 'index, follow'
   const pageUrl = canonicalUrl(to.path)
 

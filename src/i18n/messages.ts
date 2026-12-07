@@ -145,6 +145,9 @@ const es = {
     certificatesTitle: 'Sistema para control de certificados',
     certificatesDescription:
       'Detalles del sistema para control de certificados de un cliente en Colombia: capacitaciones, certificados, estudiantes e instructores, con capturas del proyecto.',
+    healthDirectoryTitle: 'Sistema de directorio de proveedores de salud',
+    healthDirectoryDescription:
+      'Detalles del sistema de directorio de proveedores de salud de un cliente en Estados Unidos: contactos, instalaciones, redes de proveedores y ubicaciones, con capturas del proyecto.',
   },
 }
 
@@ -295,6 +298,9 @@ const en: Messages = {
     certificatesTitle: 'Certificate management system',
     certificatesDescription:
       'Details of the certificate management system for a client in Colombia: training, certificates, students and instructors, with project screenshots.',
+    healthDirectoryTitle: 'Healthcare provider directory system',
+    healthDirectoryDescription:
+      'Details of the healthcare provider directory system for a client in the United States: contacts, facilities, provider networks and locations, with project screenshots.',
   },
 }
 

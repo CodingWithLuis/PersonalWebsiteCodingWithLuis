@@ -34,6 +34,15 @@ export const projects: Record<Locale, Project[]> = {
       repoUrl: '',
     },
     {
+      title: 'Sistema de directorio de proveedores de salud',
+      description:
+        'Sistema que permite administrar un directorio de proveedores de salud: contactos con su NPI, instalaciones, redes de proveedores (IDN), direcciones, estados y ciudades, con búsqueda, filtros y exportación de registros.',
+      tags: ['Laravel', 'Livewire', 'Alpine.js', 'Proyecto para Cliente en Estados Unidos'],
+      year: 2025,
+      moreInfoUrl: '/proyectos/directorio-proveedores',
+      repoUrl: '',
+    },
+    {
       title: 'Sistema de Gestión de Ferreterías',
       description:
         'Sistema creado en ASP.net con los estudiantes de cuarto de la carrera de ingeniería de desarrollo de software, donde se implementó arquitectura MVC, buenas prácticas, validaciones, etc',
@@ -79,6 +88,15 @@ export const projects: Record<Locale, Project[]> = {
       tags: ['Laravel', 'Javascript', 'Bootstrap', 'Project for a client in Colombia'],
       year: 2021,
       moreInfoUrl: '/proyectos/criptomonedas',
+      repoUrl: '',
+    },
+    {
+      title: 'Healthcare provider directory system',
+      description:
+        'System that manages a healthcare provider directory: contacts with their NPI, facilities, provider networks (IDN), addresses, states and cities, with search, filters and record export.',
+      tags: ['Laravel', 'Livewire', 'Alpine.js', 'Project for a client in the United States'],
+      year: 2025,
+      moreInfoUrl: '/proyectos/directorio-proveedores',
       repoUrl: '',
     },
     {

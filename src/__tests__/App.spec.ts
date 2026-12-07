@@ -57,6 +57,14 @@ describe('App', () => {
     expect(wrapper.text()).toContain('Por motivos de privacidad con el cliente')
   })
 
+  it('carga la página de detalles del directorio de proveedores de salud', async () => {
+    const { wrapper, router } = await mountAt('/proyectos/directorio-proveedores')
+
+    expect(router.currentRoute.value.name).toBe('project-health-directory')
+    expect(wrapper.find('h1').text()).toContain('Sistema de directorio de proveedores de salud')
+    expect(wrapper.text()).toContain('Por motivos de privacidad con el cliente en Estados Unidos')
+  })
+
   it('cambia todo el contenido entre español e inglés', async () => {
     const { wrapper } = await mountAt('/')
 
