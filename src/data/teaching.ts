@@ -14,6 +14,7 @@ export const teachingExperience: Record<Locale, TeachingExperience> = {
       { name: 'Diseño de Bases de Datos', icon: 'database' },
       { name: 'Programación de Bases de Datos', icon: 'database' },
       { name: 'Programación Paginas Web Activas', icon: 'structured' },
+      { name: 'Programación Orientada a Eventos', icon: 'structured' },
     ],
     highlights: [
       'Diseñé planes de clase y ejercicios progresivos para acompañar el paso de la lógica básica a la orientación a objetos.',
@@ -34,6 +35,7 @@ export const teachingExperience: Record<Locale, TeachingExperience> = {
       { name: 'Database Design', icon: 'database' },
       { name: 'Database Programming', icon: 'database' },
       { name: 'Programming Active Web Pages', icon: 'structured' },
+      { name: 'Event-Oriented Programming', icon: 'structured' },
     ],
     highlights: [
       'I designed lesson plans and progressive exercises to support the transition from basic logic to object orientation.',
