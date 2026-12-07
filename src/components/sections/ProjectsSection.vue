@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Github, ExternalLink, Sparkles, FolderGit2 } from 'lucide-vue-next'
+import { ArrowRight, Github, ExternalLink, Sparkles, FolderGit2 } from 'lucide-vue-next'
 
 import BaseBadge from '@/components/base/BaseBadge.vue'
 import BaseButton from '@/components/base/BaseButton.vue'
@@ -14,6 +14,10 @@ withDefaults(defineProps<{ headingLevel?: 1 | 2 }>(), { headingLevel: 2 })
 const { t, locale } = useI18n()
 
 const list = computed(() => projects[locale.value])
+
+function isInternalUrl(url: string) {
+  return url.startsWith('/')
+}
 </script>
 
 <template>
@@ -72,6 +76,16 @@ const list = computed(() => projects[locale.value])
           <BaseButton v-if="project.demoUrl" :href="project.demoUrl" variant="primary" size="sm">
             {{ t.projects.demo }}
             <ExternalLink :size="16" aria-hidden="true" />
+          </BaseButton>
+          <BaseButton
+            v-if="project.moreInfoUrl"
+            :to="isInternalUrl(project.moreInfoUrl) ? project.moreInfoUrl : undefined"
+            :href="isInternalUrl(project.moreInfoUrl) ? undefined : project.moreInfoUrl"
+            variant="primary"
+            size="sm"
+          >
+            {{ t.projects.moreInfo }}
+            <ArrowRight :size="16" aria-hidden="true" />
           </BaseButton>
           <BaseButton v-if="project.repoUrl" :href="project.repoUrl" variant="outline" size="sm">
             {{ t.projects.code }}

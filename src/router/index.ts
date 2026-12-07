@@ -34,6 +34,11 @@ export const routes: RouteRecordRaw[] = [
     redirect: { path: '/', hash: `#${section}` },
   })),
   {
+    path: '/proyectos/criptomonedas',
+    name: 'project-crypto',
+    component: () => import('@/views/CryptoProjectView.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
@@ -71,11 +76,18 @@ function canonicalUrl(path: string) {
 function applyRouteMeta(to: RouteLocationNormalizedLoaded) {
   const t = messages[locale.value]
   const isNotFound = to.name === 'not-found'
+  const isCryptoProject = to.name === 'project-crypto'
 
   const pageTitle = isNotFound
     ? `${t.seo.notFoundTitle} · ${profile.name}`
-    : `${profile.name} · ${t.seo.homeTitle}`
-  const pageDescription = isNotFound ? t.seo.notFoundDescription : t.seo.homeDescription
+    : isCryptoProject
+      ? `${profile.name} · ${t.seo.cryptoTitle}`
+      : `${profile.name} · ${t.seo.homeTitle}`
+  const pageDescription = isNotFound
+    ? t.seo.notFoundDescription
+    : isCryptoProject
+      ? t.seo.cryptoDescription
+      : t.seo.homeDescription
   const robots = isNotFound ? 'noindex, nofollow' : 'index, follow'
   const pageUrl = canonicalUrl(to.path)
 

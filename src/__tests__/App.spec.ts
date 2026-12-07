@@ -49,6 +49,14 @@ describe('App', () => {
     expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
+  it('carga la página de detalles del proyecto de criptomonedas', async () => {
+    const { wrapper, router } = await mountAt('/proyectos/criptomonedas')
+
+    expect(router.currentRoute.value.name).toBe('project-crypto')
+    expect(wrapper.find('h1').text()).toContain('Sistema de gestión de personal y criptomonedas')
+    expect(wrapper.text()).toContain('Por motivos de privacidad con el cliente')
+  })
+
   it('cambia todo el contenido entre español e inglés', async () => {
     const { wrapper } = await mountAt('/')
 

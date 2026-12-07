@@ -54,22 +54,22 @@ export type Profile = ReturnType<typeof getProfile>
 
 const navigationContent: Record<Locale, NavLink[]> = {
   es: [
-    { label: 'Sobre mí', to: '#sobre-mi' },
-    { label: 'Docencia', to: '#docencia' },
-    { label: 'Habilidades', to: '#habilidades' },
-    { label: 'Proyectos', to: '#proyectos' },
-    { label: 'YouTube', to: '#youtube' },
-    { label: 'Cursos', to: '#cursos' },
-    { label: 'Contacto', to: '#contacto' },
+    { label: 'Sobre mí', to: '/#sobre-mi' },
+    { label: 'Docencia', to: '/#docencia' },
+    { label: 'Habilidades', to: '/#habilidades' },
+    { label: 'Proyectos', to: '/#proyectos' },
+    { label: 'YouTube', to: '/#youtube' },
+    { label: 'Cursos', to: '/#cursos' },
+    { label: 'Contacto', to: '/#contacto' },
   ],
   en: [
-    { label: 'About me', to: '#sobre-mi' },
-    { label: 'Teaching', to: '#docencia' },
-    { label: 'Skills', to: '#habilidades' },
-    { label: 'Projects', to: '#proyectos' },
-    { label: 'YouTube', to: '#youtube' },
-    { label: 'Courses', to: '#cursos' },
-    { label: 'Contact', to: '#contacto' },
+    { label: 'About me', to: '/#sobre-mi' },
+    { label: 'Teaching', to: '/#docencia' },
+    { label: 'Skills', to: '/#habilidades' },
+    { label: 'Projects', to: '/#proyectos' },
+    { label: 'YouTube', to: '/#youtube' },
+    { label: 'Courses', to: '/#cursos' },
+    { label: 'Contact', to: '/#contacto' },
   ],
 }
 

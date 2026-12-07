@@ -6,10 +6,11 @@ export const projects: Record<Locale, Project[]> = {
     {
       title: 'Voltax ERP',
       description:
-        'Voltax ERP es un sistema de gestión empresarial en la nube diseñado para optimizar y centralizar las operaciones de negocios en El Salvador. Permite administrar ventas, compras, inventarios, productos, facturación electrónica y múltiples sucursales desde una sola plataforma, con información actualizada en tiempo real y acceso desde cualquier lugar. Su objetivo es facilitar la toma de decisiones, mejorar el control administrativo y aumentar la eficiencia de tu empresa mediante herramientas tecnológicas intuitivas y adaptadas a las necesidades del mercado salvadoreño',
+        'Voltax ERP es un sistema de gestión empresarial en la nube diseñado para optimizar y centralizar las operaciones de negocios en El Salvador. Permite administrar ventas, compras, inventarios, productos, facturación electrónica y múltiples sucursales desde una sola plataforma, con información actualizada en tiempo real y acceso desde cualquier lugar. Su objetivo es facilitar la toma de decisiones, mejorar el control administrativo y aumentar la eficiencia de tu empresa mediante herramientas tecnológicas intuitivas y adaptadas a las necesidades del mercado salvadoreño. Para poder usar el demo me puedes escribir y te dare credenciales para que lo pruebes.',
       tags: ['Laravel', 'Livewire', 'Queues', 'Reportes', 'Nube', 'Servidores'],
       year: 2024,
-      demoUrl: '',
+      demoUrl: 'https://demo.websolutionsv.com/',
+      moreInfoUrl: '',
       repoUrl: '',
       featured: true,
     },
@@ -28,6 +29,7 @@ export const projects: Record<Locale, Project[]> = {
         'Sistema que permite la gestión de los empleados, además permite llevar el registro de las compras de criptomonedas realizadas por los clientes, bloqueo de usuarios, etc.',
       tags: ['Laravel', 'Javascript', 'Bootstrap', 'Proyecto para Cliente'],
       year: 2021,
+      moreInfoUrl: '/proyectos/criptomonedas',
       repoUrl: '',
     },
     {
@@ -55,7 +57,7 @@ export const projects: Record<Locale, Project[]> = {
         'Voltax ERP is a cloud-based business management system designed to optimize and centralize business operations in El Salvador. It lets you manage sales, purchases, inventory, products, electronic invoicing and multiple branches from a single platform, with real-time information and access from anywhere. Its goal is to make decision-making easier, improve administrative control and increase your company efficiency through intuitive technology adapted to the needs of the Salvadoran market',
       tags: ['Laravel', 'Livewire', 'Queues', 'Reports', 'Cloud', 'Servers'],
       year: 2024,
-      demoUrl: '',
+      demoUrl: 'https://demo.websolutionsv.com/',
       repoUrl: '',
       featured: true,
     },
@@ -74,6 +76,7 @@ export const projects: Record<Locale, Project[]> = {
         'System that allows employee management and also keeps a record of cryptocurrency purchases made by clients, user blocking and more.',
       tags: ['Laravel', 'Javascript', 'Bootstrap', 'Client project'],
       year: 2021,
+      moreInfoUrl: '/proyectos/criptomonedas',
       repoUrl: '',
     },
     {

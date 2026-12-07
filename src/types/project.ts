@@ -5,5 +5,6 @@ export interface Project {
   year: number
   repoUrl?: string
   demoUrl?: string
+  moreInfoUrl?: string
   featured?: boolean
 }

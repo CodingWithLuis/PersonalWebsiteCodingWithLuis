@@ -95,6 +95,7 @@ const es = {
       'Una selección de proyectos donde participé que abarcan desde mejoras al código existente, creación y diseño de sistemas a medida desde cero para clientes así como algunos proyectos realizados con estudiantes para su aprendizaje',
     featured: 'Proyecto destacado',
     demo: 'Ver demo',
+    moreInfo: 'Ver más información',
     code: 'Código',
   },
   youtube: {
@@ -138,6 +139,9 @@ const es = {
       'Portafolio de Luis: desarrollador fullstack, creador de contenido y cursos de programación en YouTube.',
     notFoundTitle: 'Página no encontrada',
     notFoundDescription: 'La página que buscas no existe o cambió de lugar.',
+    cryptoTitle: 'Sistema de gestión de personal y criptomonedas',
+    cryptoDescription:
+      'Detalles del sistema de gestión de personal y criptomonedas: módulos de empleados, clientes, compras, órdenes de Bitcoin e historial, con capturas del proyecto.',
   },
 }
 
@@ -238,6 +242,7 @@ const en: Messages = {
       'A selection of projects I took part in, from improving existing code to designing and building custom systems from scratch for clients, as well as some projects built with students for their learning.',
     featured: 'Featured project',
     demo: 'View demo',
+    moreInfo: 'More Info',
     code: 'Code',
   },
   youtube: {
@@ -281,6 +286,9 @@ const en: Messages = {
       'Luis portfolio: fullstack developer, content creator and programming courses on YouTube.',
     notFoundTitle: 'Page not found',
     notFoundDescription: 'The page you are looking for does not exist or has moved.',
+    cryptoTitle: 'Staff and cryptocurrency management system',
+    cryptoDescription:
+      'Details of the staff and cryptocurrency management system: employee, client, purchase, Bitcoin order and history modules, with project screenshots.',
   },
 }
 

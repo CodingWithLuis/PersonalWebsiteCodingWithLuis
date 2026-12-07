@@ -18,7 +18,8 @@ const route = useRoute()
 const { t } = useI18n()
 
 function isActive(to: string) {
-  if (to.startsWith('#')) return route.hash === to
+  const hashIndex = to.indexOf('#')
+  if (hashIndex >= 0) return route.hash === to.slice(hashIndex)
   return route.path === to
 }
 </script>
