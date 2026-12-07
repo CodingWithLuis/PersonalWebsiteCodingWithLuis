@@ -38,7 +38,7 @@ export const projects: Record<Locale, Project[]> = {
       description:
         'Sistema que permite administrar un directorio de proveedores de salud: contactos con su NPI, instalaciones, redes de proveedores (IDN), direcciones, estados y ciudades, con búsqueda, filtros y exportación de registros.',
       tags: ['Laravel', 'Livewire', 'Alpine.js', 'Proyecto para Cliente en Estados Unidos'],
-      year: 2025,
+      year: 2022,
       moreInfoUrl: '/proyectos/directorio-proveedores',
       repoUrl: '',
     },
@@ -95,7 +95,7 @@ export const projects: Record<Locale, Project[]> = {
       description:
         'System that manages a healthcare provider directory: contacts with their NPI, facilities, provider networks (IDN), addresses, states and cities, with search, filters and record export.',
       tags: ['Laravel', 'Livewire', 'Alpine.js', 'Project for a client in the United States'],
-      year: 2025,
+      year: 2022,
       moreInfoUrl: '/proyectos/directorio-proveedores',
       repoUrl: '',
     },
